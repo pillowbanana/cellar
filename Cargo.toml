@@ -1,0 +1,56 @@
+[package]
+name = "cellar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Keep chosen files and directories in a verified store next to your NixOS config, and put them back"
+license = "Unlicense"
+readme = "README.md"
+publish = false
+
+[dependencies]
+age = { version = "0.13.0", default-features = false }
+blake3 = "1.8.9"
+chacha20poly1305 = "0.11.0"
+clap = { version = "4", features = ["derive", "wrap_help"] }
+clap_complete = "4.6.12"
+clap_complete_nushell = "4.6.3"
+fastcdc = "5.0.0"
+getrandom = "0.4.3"
+ignore = "0.4.35"
+inotify = "0.11.5"
+jiff = "1.1.0"
+linux-keyutils = "0.2.6"
+nix = { version = "0.32.0", default-features = false, features = ["user", "fs"] }
+notify-rust = { version = "4.19.0", default-features = false, features = ["z"] }
+ratatui = "0.30.2"
+rpassword = "7.5.5"
+rustix = { version = "1.1.6", features = ["fs", "thread", "process", "system", "event"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+toml = "1.2.3"
+zeroize = "1.9.2"
+zstd = { version = "0.14.5", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+# Integer overflow is a bug in a tool whose job is not to corrupt data: keep
+# the checks in release builds too. The cost is negligible next to hashing
+# and I/O.
+overflow-checks = true
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[dev-dependencies]
+tempfile = "3.27.0"
